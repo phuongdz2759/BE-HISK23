@@ -1,0 +1,23 @@
+use SePay\SePayClient;
+use SePay\Builders\CheckoutBuilder;
+
+// Khởi tạo client
+$sepay = new SePayClient('SP-TEST-XXXXXXXX', 'spsk_test_xxxxxxxxxxqE2z5EFvH8MBUj9ZMbHr3EN', 'sandbox');
+
+// Tạo dữ liệu đơn hàng
+$checkoutData = CheckoutBuilder::make()
+    ->paymentMethod('BANK_TRANSFER')
+    ->currency('VND')
+    ->orderInvoiceNumber('INV-' . time())
+    ->orderAmount(100000)
+    ->operation('PURCHASE')
+    ->orderDescription('Test payment')
+    ->build();
+
+// Hiển thị form checkout ra giao diện
+echo $sepay->checkout()->generateFormHtml($checkoutData);
+
+SECRET KEY
+spsk_test_GALQgS79qM4s68NqSHWba83y3PrQfpPq
+
+Cấu hình IPN nhận thông báo

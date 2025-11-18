@@ -1,0 +1,919 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Hệ Thống Quản Lý Phòng Khám API",
+        "description": "Tài liệu API cho hệ thống quản lý phòng khám bao gồm quản lý admin, nhân viên, bác sĩ, bệnh nhân và lịch hẹn",
+        "contact": {
+            "email": "support@phongkham.com"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000",
+            "description": "Local development server"
+        }
+    ],
+    "paths": {
+        "/api/admin/nhan-vien/data": {
+            "get": {
+                "tags": [
+                    "1.03. Admin ➤ Nhân viên"
+                ],
+                "summary": "Lấy danh sách nhân viên",
+                "operationId": "68e36569fee59af1d6b970619a5a33e6",
+                "responses": {
+                    "200": {
+                        "description": "Lấy danh sách nhân viên thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lấy dữ liệu nhân viên thành công"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "ho_ten": {
+                                                        "type": "string",
+                                                        "example": "Nguyễn Văn A"
+                                                    },
+                                                    "email": {
+                                                        "type": "string",
+                                                        "example": "nvana@phongkham.com"
+                                                    },
+                                                    "so_dien_thoai": {
+                                                        "type": "string",
+                                                        "example": "0901234567"
+                                                    },
+                                                    "id_chuc_vu": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "ten_chuc_vu": {
+                                                        "type": "string",
+                                                        "example": "Quản lý"
+                                                    },
+                                                    "tinh_trang": {
+                                                        "type": "boolean",
+                                                        "example": true
+                                                    },
+                                                    "hinh_anh": {
+                                                        "type": "string",
+                                                        "example": "http://127.0.0.1:8000/AdminAVT/nguyen-van-a.jpg",
+                                                        "nullable": true
+                                                    },
+                                                    "is_master": {
+                                                        "type": "boolean",
+                                                        "example": false
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Không có quyền truy cập",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Bạn không có quyền thực hiện chức năng này!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/nhan-vien/create": {
+            "post": {
+                "tags": [
+                    "1.03. Admin ➤ Nhân viên"
+                ],
+                "summary": "Thêm mới nhân viên",
+                "operationId": "0080ffb65c271f572ec0e577cbae1771",
+                "requestBody": {
+                    "description": "Thông tin nhân viên cần thêm",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "ho_ten",
+                                    "email",
+                                    "so_dien_thoai",
+                                    "id_chuc_vu",
+                                    "tinh_trang"
+                                ],
+                                "properties": {
+                                    "ho_ten": {
+                                        "description": "Họ và tên nhân viên",
+                                        "type": "string",
+                                        "example": "Nguyễn Văn B"
+                                    },
+                                    "email": {
+                                        "description": "Email nhân viên",
+                                        "type": "string",
+                                        "example": "nvanb@phongkham.com"
+                                    },
+                                    "so_dien_thoai": {
+                                        "description": "Số điện thoại",
+                                        "type": "string",
+                                        "example": "0908765432"
+                                    },
+                                    "id_chuc_vu": {
+                                        "description": "ID chức vụ",
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "tinh_trang": {
+                                        "description": "Trạng thái hoạt động",
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Thêm nhân viên thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Thêm mới nhân viên Nguyễn Văn B thành công"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Không có quyền truy cập",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Bạn không có quyền thực hiện chức năng này!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dữ liệu không hợp lệ"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/nhan-vien/delete": {
+            "post": {
+                "tags": [
+                    "1.03. Admin ➤ Nhân viên"
+                ],
+                "summary": "Xóa nhân viên",
+                "operationId": "670e041500a4c678820066acfa6aef9e",
+                "requestBody": {
+                    "description": "ID nhân viên cần xóa",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "description": "ID nhân viên cần xóa",
+                                        "type": "integer",
+                                        "example": 5
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Xóa nhân viên thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Đã xoá nhân viên thành công"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Không có quyền truy cập",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Bạn không có quyền thực hiện chức năng này!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/nhan-vien/update": {
+            "post": {
+                "tags": [
+                    "1.03. Admin ➤ Nhân viên"
+                ],
+                "summary": "Cập nhật thông tin nhân viên",
+                "operationId": "bea6c891680564296df970ce5d95d463",
+                "requestBody": {
+                    "description": "Thông tin nhân viên cần cập nhật",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id",
+                                    "ho_ten",
+                                    "email",
+                                    "so_dien_thoai",
+                                    "id_chuc_vu",
+                                    "tinh_trang"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "description": "ID nhân viên",
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "ho_ten": {
+                                        "description": "Họ và tên nhân viên",
+                                        "type": "string",
+                                        "example": "Nguyễn Văn C"
+                                    },
+                                    "email": {
+                                        "description": "Email nhân viên",
+                                        "type": "string",
+                                        "example": "nvanc@phongkham.com"
+                                    },
+                                    "password": {
+                                        "description": "Mật khẩu mới (nếu muốn đổi)",
+                                        "type": "string",
+                                        "example": "newpassword123"
+                                    },
+                                    "so_dien_thoai": {
+                                        "description": "Số điện thoại",
+                                        "type": "string",
+                                        "example": "0909876543"
+                                    },
+                                    "id_chuc_vu": {
+                                        "description": "ID chức vụ",
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "tinh_trang": {
+                                        "description": "Trạng thái hoạt động",
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Cập nhật nhân viên thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Đã cập nhật nhân viên thành công"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Không có quyền truy cập",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Bạn không có quyền thực hiện chức năng này!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/nhan-vien/search": {
+            "post": {
+                "tags": [
+                    "1.03. Admin ➤ Nhân viên"
+                ],
+                "summary": "Tìm kiếm nhân viên theo tên",
+                "operationId": "982713306923ed43b2af3fe057b80b17",
+                "requestBody": {
+                    "description": "Nội dung tìm kiếm",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "noi_dung_tim_kiem"
+                                ],
+                                "properties": {
+                                    "noi_dung_tim_kiem": {
+                                        "description": "Từ khóa tìm kiếm theo tên nhân viên",
+                                        "type": "string",
+                                        "example": "Nguyễn"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tìm kiếm thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Lấy dữ liệu nhân viên thành công"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "ho_ten": {
+                                                        "type": "string",
+                                                        "example": "Nguyễn Văn A"
+                                                    },
+                                                    "email": {
+                                                        "type": "string",
+                                                        "example": "nvana@phongkham.com"
+                                                    },
+                                                    "so_dien_thoai": {
+                                                        "type": "string",
+                                                        "example": "0901234567"
+                                                    },
+                                                    "id_chuc_vu": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "tinh_trang": {
+                                                        "type": "boolean",
+                                                        "example": true
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Không có quyền truy cập",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Bạn không có quyền thực hiện chức năng này!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/nhan-vien/change-status": {
+            "post": {
+                "tags": [
+                    "1.03. Admin ➤ Nhân viên"
+                ],
+                "summary": "Thay đổi trạng thái hoạt động của nhân viên",
+                "operationId": "bcdb4a20592333a5a79952abf38fa94b",
+                "requestBody": {
+                    "description": "Thông tin thay đổi trạng thái",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id",
+                                    "tinh_trang"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "description": "ID nhân viên",
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "tinh_trang": {
+                                        "description": "Trạng thái hiện tại (sẽ được đảo ngược)",
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Cập nhật trạng thái thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Đã cập nhật trạng thái nhân viên thành công"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Không có quyền truy cập",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Bạn không có quyền thực hiện chức năng này!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/admin/login": {
+            "post": {
+                "tags": [
+                    "1.01. Admin ➤ Xác thực"
+                ],
+                "summary": "Đăng nhập quản trị viên",
+                "operationId": "6a4f5113dcf384b9f20528028c614e89",
+                "requestBody": {
+                    "description": "Thông tin đăng nhập",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email đăng nhập",
+                                        "type": "string",
+                                        "example": "admin@phongkham.com"
+                                    },
+                                    "password": {
+                                        "description": "Mật khẩu",
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Đăng nhập thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Đã đăng nhập thành công!"
+                                        },
+                                        "token": {
+                                            "type": "string",
+                                            "example": "1|abcdef123456token"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Thông tin đăng nhập không đúng",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Tài khoản hoặc mật khẩu không đúng!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/bac-si/login": {
+            "post": {
+                "tags": [
+                    "2.01. Bác sĩ ➤ Xác thực"
+                ],
+                "summary": "Đăng nhập bác sĩ",
+                "operationId": "ba56370acf57a64baefbeb5f331ef890",
+                "requestBody": {
+                    "description": "Thông tin đăng nhập bác sĩ",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email đăng nhập",
+                                        "type": "string",
+                                        "example": "bacsi@phongkham.com"
+                                    },
+                                    "password": {
+                                        "description": "Mật khẩu",
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Đăng nhập thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Đăng nhập thành công"
+                                        },
+                                        "token": {
+                                            "type": "string",
+                                            "example": "2|abcdef123456token"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Tài khoản chưa được kích hoạt",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email để kích hoạt tài khoạn"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Thông tin đăng nhập không đúng",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Tài khoản hoặc mật khẩu không đúng"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/benh-nhan/login": {
+            "post": {
+                "tags": [
+                    "3.01. Bệnh nhân ➤ Xác thực"
+                ],
+                "summary": "Đăng nhập bệnh nhân",
+                "operationId": "560578347d05236bd59da3a740dda555",
+                "requestBody": {
+                    "description": "Thông tin đăng nhập bệnh nhân",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email đăng nhập",
+                                        "type": "string",
+                                        "example": "benhnhan@email.com"
+                                    },
+                                    "password": {
+                                        "description": "Mật khẩu",
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Đăng nhập thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Đăng nhập thành công"
+                                        },
+                                        "token": {
+                                            "type": "string",
+                                            "example": "3|abcdef123456token"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Tài khoản chưa được kích hoạt",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Tài khoản chưa được kích hoạt.Vui lòng kiểm tra email để kích hoạt"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Thông tin đăng nhập không đúng",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "status": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Tài khoản hoặc mật khẩu không đúng"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Nhập token xác thực vào đây",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "1.01. Admin ➤ Xác thực",
+            "description": "Đăng nhập, đăng xuất Admin"
+        },
+        {
+            "name": "1.03. Admin ➤ Nhân viên",
+            "description": "Quản lý nhân viên trong hệ thống"
+        },
+        {
+            "name": "2.01. Bác sĩ ➤ Xác thực",
+            "description": "Đăng nhập, đăng ký, kích hoạt tài khoản"
+        },
+        {
+            "name": "3.01. Bệnh nhân ➤ Xác thực",
+            "description": "Đăng nhập, đăng ký, kích hoạt tài khoản"
+        }
+    ]
+}
